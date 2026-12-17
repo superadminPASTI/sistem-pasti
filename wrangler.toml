@@ -16,7 +16,7 @@ not_found_handling = "single-page-application"
 binding = "DB"
 database_name = "sistem-pasti"
 # Tukar kepada database_id sebenar dari dashboard D1 client (DEPLOY.md langkah B3).
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "743039b5-c8b5-4f45-99c6-07f27c2df391"
 
 # Rahsia (JANGAN letak di sini; tetapkan di dashboard: Settings > Variables and Secrets):
 # SETUP_TOKEN, GOOGLE_CLIENT_ID, DRIVE_CLIENT_SECRET,
