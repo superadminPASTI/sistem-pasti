@@ -1,0 +1,73 @@
+/* Tambahan khusus Sistem PASTI (DBD s.6). */
+.brand-badge { border-color: var(--primary); }
+.hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: var(--s6) var(--s4) var(--s5); gap: var(--s4); }
+.hero .card { width: 100%; max-width: 480px; }
+.hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s2); }
+.hero-head .brand-badge { width: 84px; height: 84px; }
+.hero-head h1 { margin: 0; font-size: 22px; }
+.big-input { font-size: 20px !important; min-height: 52px !important; letter-spacing: .5px; }
+.ptop { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: 0 var(--s4); background: var(--primary); color: #fff; }
+.ptop .btn-ghost { color: #fff; margin-left: auto; }
+.pwrap { max-width: 720px; margin: 0 auto; padding: var(--s4); padding-bottom: 120px; }
+.child-card { display: flex; gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); margin-bottom: var(--s3); text-decoration: none; color: inherit; }
+.child-card:hover { border-color: var(--primary); }
+.child-card .avatar { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); font-size: 22px; }
+.child-card .grow { flex: 1; min-width: 0; }
+.child-card .amt { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bill-row { display: flex; align-items: center; gap: var(--s3); padding: var(--s3); border-bottom: 1px solid var(--border); min-height: 56px; }
+.bill-row:last-child { border-bottom: 0; }
+.bill-row input[type=checkbox] { width: 24px; height: 24px; flex: none; }
+.bill-row .grow { flex: 1; min-width: 0; }
+.bill-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.bill-row.paid { opacity: .7; }
+.amt-input { width: 110px !important; text-align: right; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.choice .btn { min-height: 64px; flex-direction: column; }
+.bank-box { background: var(--secondary); border-radius: var(--radius); padding: var(--s4); margin-bottom: var(--s4); }
+.bank-box .num { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.qr-img { max-width: 240px; width: 100%; display: block; margin: var(--s3) auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.cell-partial { background: #FFF8E1 !important; color: #8D6E00; font-weight: 700; }
+.foot-links { text-align: center; font-size: 14px; margin-top: var(--s4); }
+.foot-links a { margin: 0 var(--s2); }
+/* Resit rasmi (DBD s.6): bingkai hijau, serif. */
+.resit { font-family: "Times New Roman", Times, serif; background: #fff; border: 3px solid var(--primary); outline: 1px solid var(--primary); outline-offset: -8px; padding: 28px 28px 20px; max-width: 640px; margin: 0 auto; color: #111; }
+.resit-logo { display: block; margin: 0 auto 6px; width: 72px; height: 72px; object-fit: contain; }
+.resit-title { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 3px; color: var(--primary); margin: 0; }
+.resit-pusat { text-align: center; font-weight: 700; margin: 2px 0 0; }
+.resit-sub { text-align: center; font-size: 13px; margin: 0 0 12px; }
+.resit-meta { text-align: right; font-size: 15px; margin-bottom: 10px; }
+.resit-meta b { color: var(--accent); }
+.resit-row { display: grid; grid-template-columns: 170px 1fr; gap: 4px; border-bottom: 1px dotted #999; padding: 4px 0; font-size: 15px; }
+.resit table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+.resit th, .resit td { border: 1px solid var(--primary); padding: 6px 8px; }
+.resit th { background: var(--secondary); text-align: left; }
+.resit td.rm, .resit th.rm { text-align: right; width: 110px; font-variant-numeric: tabular-nums; }
+.resit tfoot td { font-weight: 700; }
+.resit-sign { margin-top: 18px; font-size: 15px; }
+.resit-note { margin-top: 14px; font-size: 12px; text-align: center; font-style: italic; color: #444; }
+@media (max-width: 639px) { .resit { padding: 20px 14px; } .resit-row { grid-template-columns: 1fr; } }
+@media print { .ptop, .no-print { display: none !important; } .pwrap { padding: 0; } .resit { outline-offset: -6px; } @page { size: A5; margin: 8mm; } }
+.perm-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--border); min-height: 52px; }
+.perm-row input { width: 24px; height: 24px; }
+.switch-row { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.matrix-wrap { overflow: auto; max-height: 75vh; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: var(--s2); }
+.bar-chart { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 140px; padding-top: var(--s2); }
+.bar-chart .bar { height: 100%; display: flex; align-items: flex-end; }
+.bar-chart .bar span { display: block; width: 100%; background: var(--primary); border-radius: 3px 3px 0 0; min-height: 2px; }
+.bar-labels span { min-width: 0; overflow: hidden; }
+.bar-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; font-size: 11px; color: var(--muted); text-align: center; }
+
+/* Pratonton fail dan resit dalam modal (F-13) */
+.file-img { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; border-radius: var(--radius); }
+.file-frame { width: 100%; height: 70vh; border: 1px solid var(--border); border-radius: var(--radius); }
+.modal .resit { margin: 0 auto; }
+@media print {
+  body.print-modal #app, body.print-modal .modal-head, body.print-modal .toast-box { display: none !important; }
+  body.print-modal .modal-overlay { position: static !important; background: none !important; padding: 0 !important; }
+  body.print-modal .modal { box-shadow: none !important; max-height: none !important; overflow: visible !important; border: 0 !important; width: auto !important; }
+}
+/* Pilihan lajur laporan dan bil WhatsApp */
+.col-picks { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: var(--s3) 0; }
+.col-picks label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+.asset-preview { max-width: 160px; max-height: 160px; display: block; margin: var(--s2) 0; border: 1px solid var(--border); border-radius: var(--radius); }

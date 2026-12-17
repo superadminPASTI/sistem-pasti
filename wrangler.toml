@@ -1,0 +1,28 @@
+# Sistem Pengurusan PASTI: Cloudflare Worker (API + static assets PWA).
+# Satu client = satu Worker + satu D1. Nilai client TIADA dalam fail ini kecuali database_id (bukan rahsia).
+name = "sistem-pasti"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Worker dijalankan dahulu untuk SEMUA permintaan supaya header keselamatan dikenakan pada fail statik,
+# dan /setup boleh dikunci.
+run_worker_first = true
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sistem-pasti"
+# Tukar kepada database_id sebenar dari dashboard D1 client (DEPLOY.md langkah B3).
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Rahsia (JANGAN letak di sini; tetapkan di dashboard: Settings > Variables and Secrets):
+# SETUP_TOKEN, GOOGLE_CLIENT_ID, DRIVE_CLIENT_SECRET,
+# BAYARCASH_API_TOKEN, BAYARCASH_API_SECRET_KEY, BAYARCASH_PORTAL_KEY, BAYARCASH_ENV
+
+# Tugas harian 01:17 waktu Malaysia (17:17 UTC): jana bil bulan semasa, buang sesi lama,
+# semak bayaran online tergantung, semak sambungan Drive, backup mingguan ke Drive.
+[triggers]
+crons = ["17 17 * * *"]

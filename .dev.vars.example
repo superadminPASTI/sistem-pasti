@@ -1,0 +1,11 @@
+# Nilai UJIAN TEMPATAN sahaja (mock). Salin ke .dev.vars. Jangan letak secret sebenar di sini.
+SETUP_TOKEN=ujian-setup-token-1234567890
+GOOGLE_CLIENT_ID=mock-client.apps.googleusercontent.com
+DRIVE_CLIENT_SECRET=dev-drive-client-secret-abcdefghijklmnop
+DRIVE_MOCK_URL=http://127.0.0.1:8790
+DRIVE_REFRESH_TOKEN=mock-static-refresh-token
+BAYARCASH_ENV=mock
+BAYARCASH_MOCK_URL=http://127.0.0.1:8791/v3/
+BAYARCASH_API_TOKEN=mock-token
+BAYARCASH_API_SECRET_KEY=mock-secret-key-123
+BAYARCASH_PORTAL_KEY=mock-portal

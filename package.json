@@ -1,0 +1,18 @@
+{
+  "name": "sistem-pasti",
+  "version": "1.0.0",
+  "description": "Sistem Pengurusan PASTI (template): pelajar, yuran, bayaran, resit",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "db:local": "wrangler d1 execute sistem-pasti --local --file db/schema.sql && wrangler d1 execute sistem-pasti --local --file db/seed.sql",
+    "mock:google": "node tests/mock-google.mjs",
+    "mock:bayarcash": "node tests/mock-bayarcash.mjs",
+    "test": "bash tests/run-all.sh",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "type": "module",
+  "private": true
+}
