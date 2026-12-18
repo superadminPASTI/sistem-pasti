@@ -134,7 +134,7 @@ async function renderBayaranDetail(main, ctx, id) {
     h('dt', {}, 'Pelajar'), h('dd', {}, h('a', { href: `#/a/pelajar/${p.student_id}` }, p.pelajar), ` · ${p.branch_nama}`),
     h('dt', {}, 'Kaedah'), h('dd', {}, p.kaedah === 'bayarcash' ? 'Online (Bayarcash)' : 'Upload resit'),
     h('dt', {}, 'Jumlah'), h('dd', { class: 'num' }, rm(p.jumlah_sen)),
-    h('dt', {}, 'Pembayar'), h('dd', {}, `${p.payer_nama || '-'} · ${p.payer_telefon ? '0' + p.payer_telefon : '-'}${p.payer_email ? ' · ' + p.payer_email : ''}`),
+    h('dt', {}, 'Pembayar'), h('dd', {}, `${p.payer_nama || '-'} · ${p.payer_telefon ? p.payer_telefon : '-'}${p.payer_email ? ' · ' + p.payer_email : ''}`),
     h('dt', {}, 'Tarikh bayar'), h('dd', {}, dmy(p.tarikh_bayar) || '-'),
     h('dt', {}, 'Dihantar'), h('dd', {}, fmtDate(p.created_at, true)),
     p.catatan ? [h('dt', {}, 'Catatan'), h('dd', {}, p.catatan)] : null,

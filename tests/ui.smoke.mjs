@@ -102,6 +102,10 @@ await a.goto(`${BASE}/#/a/pelajar`);
 await a.waitForSelector('tbody tr a');
 await a.locator('tbody tr a').first().click();
 await a.waitForTimeout(1000);
+{ // regresi: telefon waris tidak boleh ada '0' berganda (00123...) dalam paparan atau borang edit
+  const teks = await a.locator('main').innerText();
+  if (/(^|\D)001\d{8,9}(\D|$)/.test(teks)) errors.push('[pelajar] telefon waris dipaparkan dengan 0 berganda');
+}
 await a.screenshot({ path: `${OUT}/a-pelajar-detail.png`, fullPage: true });
 // laporan run
 await a.goto(`${BASE}/#/a/laporan`);

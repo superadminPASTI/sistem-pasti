@@ -179,7 +179,7 @@ export async function renderPelajar(main, ctx, [id]) {
         h('td', {}, h('a', { href: `#/a/pelajar/${s.id}` }, s.nama), s.status === 'berhenti' ? h('div', {}, badge('Berhenti')) : null),
         h('td', { class: 'mono' }, s.ic_no || h('span', { class: 'muted' }, 'Tiada')),
         h('td', {}, s.branch_nama), h('td', {}, `${s.sesi}${s.umur ? ' / ' + s.umur + ' thn' : ''}${s.kelas ? ' · ' + s.kelas : ''}`),
-        h('td', {}, s.waris.map((w) => h('div', { class: 'caption' }, `${w.nama || '-'} ${w.telefon ? '0' + w.telefon : ''}`))),
+        h('td', {}, s.waris.map((w) => h('div', { class: 'caption' }, `${w.nama || '-'} ${w.telefon ? w.telefon : ''}`))),
         h('td', { class: 'num' }, s.tunggakan_sen > 0 ? h('span', { style: 'color:var(--danger)' }, rm(s.tunggakan_sen)) : h('span', { class: 'ok-text' }, '0.00')),
         h('td', {}, h('a', { class: 'btn btn-ghost btn-sm', href: `#/a/pelajar/${s.id}` }, 'Buka'))))))),
     pager(d.page, d.per_page, d.total, (p) => { f.page = p; load(); }));
@@ -209,7 +209,7 @@ async function studentForm(ctx, s, onSaved) {
   };
   const wRows = [0, 1, 2].map((i) => {
     const n = field({ label: `Waris ${i + 1}: nama`, name: `wn${i}`, attrs: { value: waris[i] ? waris[i].nama || '' : '' } });
-    const t = field({ label: `Waris ${i + 1}: telefon`, name: `wt${i}`, type: 'tel', attrs: { value: waris[i] && waris[i].telefon ? '0' + waris[i].telefon : '', inputmode: 'tel' } });
+    const t = field({ label: `Waris ${i + 1}: telefon`, name: `wt${i}`, type: 'tel', attrs: { value: waris[i] && waris[i].telefon ? waris[i].telefon : '', inputmode: 'tel' } });
     return { n, t };
   });
   const wErr = h('div', { class: 'field-error hidden' });
@@ -268,7 +268,7 @@ async function renderPelajarDetail(main, ctx, id) {
       h('dt', {}, 'Guru'), h('dd', {}, s.guru || '-'),
       h('dt', {}, 'Yuran'), h('dd', {}, `Bulanan ${rm(s.yuran_bulanan_sen)} · Tahunan ${rm(s.yuran_tahunan_sen)}`),
       h('dt', {}, 'Alamat'), h('dd', {}, s.alamat || '-'),
-      h('dt', {}, 'Waris'), h('dd', {}, s.waris.length ? s.waris.map((w) => h('div', {}, `${w.nama || '-'} · ${w.telefon ? '0' + w.telefon : 'tiada telefon'}`)) : '-'),
+      h('dt', {}, 'Waris'), h('dd', {}, s.waris.length ? s.waris.map((w) => h('div', {}, `${w.nama || '-'} · ${w.telefon ? w.telefon : 'tiada telefon'}`)) : '-'),
       d.adik_beradik.length ? [h('dt', {}, 'Adik-beradik'), h('dd', {}, d.adik_beradik.map((a) => h('div', {}, h('a', { href: `#/a/pelajar/${a.id}` }, a.nama))))] : null)));
 
   const tunggak = d.bil.reduce((a, c) => a + Math.max(0, c.baki_sen), 0);
@@ -309,7 +309,7 @@ async function waModal(id) {
   const out = h('div', {});
   const draw = (x) => {
     clear(out).append(h('p', {}, `Jumlah dalam mesej: ${rm(x.jumlah_sen)}`),
-      x.links.map((l) => h('div', { class: 'card', style: 'padding:12px' }, h('strong', {}, `${l.nama || 'Waris'} (0${l.telefon})`), h('p', { class: 'caption pre' }, l.mesej),
+      x.links.map((l) => h('div', { class: 'card', style: 'padding:12px' }, h('strong', {}, `${l.nama || 'Waris'} (${l.telefon})`), h('p', { class: 'caption pre' }, l.mesej),
         h('a', { class: 'btn btn-primary btn-sm', href: l.url, target: '_blank', rel: 'noopener' }, 'Buka WhatsApp'))));
   };
   let t;
@@ -419,7 +419,7 @@ export async function renderGuru(main, ctx) {
     if (!d.items.length) return body.append(emptyState('Belum ada guru.'));
     body.append(h('div', { class: 'table-wrap' }, h('table', { class: 'table' },
       h('thead', {}, h('tr', {}, ['Nama', 'Telefon', 'Kelas', isSuper ? 'Cawangan' : null, 'Pelajar', 'Status', ''].filter(Boolean).map((x) => h('th', {}, x)))),
-      h('tbody', {}, d.items.map((t) => h('tr', {}, h('td', {}, t.nama), h('td', {}, t.telefon ? '0' + t.telefon : '-'), h('td', {}, t.kelas || '-'), isSuper ? h('td', {}, t.branch_nama) : null,
+      h('tbody', {}, d.items.map((t) => h('tr', {}, h('td', {}, t.nama), h('td', {}, t.telefon ? t.telefon : '-'), h('td', {}, t.kelas || '-'), isSuper ? h('td', {}, t.branch_nama) : null,
         h('td', {}, t.bil_pelajar), h('td', {}, t.aktif ? badge('Aktif', 'success') : badge('Tidak aktif')),
         h('td', {}, boleh ? h('button', { class: 'btn btn-ghost btn-sm', onclick: () => form(t) }, 'Edit') : null)))))));
   }
@@ -427,7 +427,7 @@ export async function renderGuru(main, ctx) {
     const list = isSuper ? await branches(ctx) : [];
     const f = {
       nama: field({ label: 'Nama', name: 'nama', required: true, attrs: { value: t ? t.nama : '' } }),
-      telefon: field({ label: 'Telefon', name: 'telefon', type: 'tel', attrs: { value: t && t.telefon ? '0' + t.telefon : '' } }),
+      telefon: field({ label: 'Telefon', name: 'telefon', type: 'tel', attrs: { value: t && t.telefon ? t.telefon : '' } }),
       kelas: field({ label: 'Kelas', name: 'kelas', attrs: { value: t ? t.kelas || '' : '' } }),
       branch_id: isSuper ? selectField({ label: 'Cawangan', name: 'branch_id', value: t ? t.branch_id : '', options: [{ value: '', label: 'Pilih' }, ...list.map((b) => ({ value: b.id, label: b.nama }))] }) : null,
       aktif: selectField({ label: 'Status', name: 'aktif', value: t ? String(t.aktif) : '1', options: [{ value: '1', label: 'Aktif' }, { value: '0', label: 'Tidak aktif' }] }),
