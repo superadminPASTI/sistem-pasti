@@ -178,3 +178,13 @@ npm test
 ```
 
 `npm test` mencipta D1 tempatan kosong, menjalankan mock Google dan mock Bayarcash, 99 ujian API, ujian restore dan ujian UI Playwright (jika dipasang). Fail `.dev.vars` mengandungi nilai ujian sahaja.
+
+## N. Terlupa ID atau kata laluan
+
+- **Admin cawangan terlupa kata laluan**: SuperAdmin tetapkan semula di **Admin & Kebenaran** (kata laluan sementara dipaparkan sekali).
+- **SuperAdmin terlupa**: tiada reset melalui emel (sengaja, supaya tiada laluan serangan). Pulihkan melalui D1 Console:
+  1. Lupa ID? Jalankan `SELECT login_id, email, nama, role FROM users;`
+  2. Pada komputer dengan Node.js 22+: `node tools/reset-superadmin.mjs` (taip kata laluan baharu apabila diminta). Ia mencetak SQL yang mengandungi hash sahaja, bukan kata laluan.
+  3. Tampal SQL itu ke D1 Console dan Execute. Sesi lama dipadam dan sekatan log masuk dibersihkan.
+  4. Log masuk dengan kata laluan baharu, dan tukar ia di Akaun Saya.
+- Hanya orang yang ada akses akaun Cloudflare client boleh buat ini. Sebab itu akaun Cloudflare client mesti dilindungi (2FA, emel pemulihan yang betul).
